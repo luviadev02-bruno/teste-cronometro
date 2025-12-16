@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contador de 104 a 2</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #fefefe, #e5e5e5);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 1.5rem;
+      padding: 3rem 4rem;
+      box-shadow: 0 1.5rem 3rem rgba(15, 23, 42, 0.2);
+      text-align: center;
+      max-width: 420px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.5rem;
+      color: #0f172a;
+    }
+
+    .counter {
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 700;
+      margin: 1rem 0 0.5rem;
+      color: #2563eb;
+    }
+
+    p {
+      margin: 0 0 2rem;
+      color: #475569;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.9rem 2.2rem;
+      background: #2563eb;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 1rem 2rem rgba(37, 99, 235, 0.25);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 1.5rem 2.5rem rgba(37, 99, 235, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Contador de 104 até 2</h1>
+    <div id="counter" class="counter">104</div>
+    <p>Essa contagem leva 10 segundos completos.</p>
+    <button id="restart">Reiniciar</button>
+  </main>
+
+  <script>
+    (function () {
+      const START = 104;
+      const END = 2;
+      const DURATION = 10_000; // 10 segundos
+      const counterEl = document.getElementById('counter');
+      const restartButton = document.getElementById('restart');
+      const steps = START - END;
+      const interval = DURATION / steps;
+      let timerId = null;
+
+      function startCountdown() {
+        clearInterval(timerId);
+        let current = START;
+        counterEl.textContent = current;
+
+        timerId = setInterval(() => {
+          current -= 1;
+          if (current <= END) {
+            current = END;
+            counterEl.textContent = current;
+            clearInterval(timerId);
+            return;
+          }
+          counterEl.textContent = current;
+        }, interval);
+      }
+
+      restartButton.addEventListener('click', startCountdown);
+      startCountdown();
+    })();
+  </script>
+</body>
+</html>
